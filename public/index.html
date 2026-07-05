@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A polished URL shortener dashboard with analytics, search, sorting, and link management.">
+  <meta name="theme-color" content="#09090b">
+  <title>AeroLink - Professional URL Shortener</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M25.4 39.5 39.5 25.4M24 29.5l-3.3 3.3a7.1 7.1 0 0 0 10 10l3.3-3.3M40 34.5l3.3-3.3a7.1 7.1 0 0 0-10-10L30 24.5' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="toast-root" id="toastRoot" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="AeroLink home">
+        <span class="brand-mark"><i data-lucide="link-2"></i></span>
+        <span>
+          <strong>AeroLink</strong>
+          <small>Link command center</small>
+        </span>
+      </a>
+
+      <nav class="nav-list">
+        <a class="nav-item active" href="#dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+        <a class="nav-item" href="#analytics"><i data-lucide="bar-chart-3"></i> Analytics</a>
+        <a class="nav-item" href="#links"><i data-lucide="link"></i> URLs</a>
+        <a class="nav-item muted" href="#settings"><i data-lucide="settings"></i> Settings</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="live-dot"></span>
+        <div>
+          <strong>Production ready</strong>
+          <p>Local JSON storage with clean APIs and instant UI updates.</p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Modern URL Management</p>
+          <h1>Shorten, track, and manage every link beautifully.</h1>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <i data-lucide="moon"></i>
+          <span>Theme</span>
+        </button>
+      </header>
+
+      <section class="hero" id="dashboard">
+        <div class="hero-copy">
+          <span class="hero-pill"><i data-lucide="sparkles"></i> Portfolio-grade SaaS interface</span>
+          <h2>Turn long URLs into polished short links with analytics built in.</h2>
+          <p>Create memorable links, copy them instantly, monitor clicks, and keep your directory organized from one responsive dashboard.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#shortener"><i data-lucide="plus"></i> Create short link</a>
+            <a class="btn btn-secondary" href="#links"><i data-lucide="folder-search"></i> Browse links</a>
+          </div>
+        </div>
+        <div class="preview-card" aria-label="Analytics preview">
+          <div class="preview-header">
+            <span>Analytics Preview</span>
+            <span class="status-pill">Live</span>
+          </div>
+          <div class="preview-chart" aria-hidden="true">
+            <span style="height: 42%"></span>
+            <span style="height: 68%"></span>
+            <span style="height: 38%"></span>
+            <span style="height: 82%"></span>
+            <span style="height: 56%"></span>
+            <span style="height: 92%"></span>
+            <span style="height: 72%"></span>
+          </div>
+          <div class="preview-link">
+            <div>
+              <small>Top performing link</small>
+              <strong id="topLinkPreview">No links yet</strong>
+            </div>
+            <span id="topLinkClicks">0 clicks</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-grid" id="analytics" aria-label="Analytics summary">
+        <article class="stat-card">
+          <span class="stat-icon blue"><i data-lucide="link"></i></span>
+          <small>Total URLs</small>
+          <strong id="statTotalUrls">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon purple"><i data-lucide="mouse-pointer-click"></i></span>
+          <small>Total Clicks</small>
+          <strong id="statTotalClicks">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon green"><i data-lucide="calendar-days"></i></span>
+          <small>Today's Clicks</small>
+          <strong id="statTodaysClicks">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon amber"><i data-lucide="activity"></i></span>
+          <small>Average Clicks</small>
+          <strong id="statAverageClicks">0</strong>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="panel shortener-panel" id="shortener" aria-labelledby="shortenerTitle">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Create</p>
+              <h2 id="shortenerTitle">Shorten a URL</h2>
+            </div>
+            <span class="panel-badge">Fast API</span>
+          </div>
+
+          <form id="shortenForm" novalidate>
+            <div class="field-group">
+              <label for="longUrl">Destination URL</label>
+              <div class="input-shell">
+                <i data-lucide="globe-2"></i>
+                <input id="longUrl" name="longUrl" type="url" placeholder="https://example.com/your/very/long/link" autocomplete="url" required>
+              </div>
+              <p class="field-hint">Paste a full URL, or type a domain and AeroLink will format it.</p>
+            </div>
+
+            <div class="form-row">
+              <div class="field-group">
+                <label for="customCode">Custom alias</label>
+                <div class="input-shell">
+                  <i data-lucide="fingerprint"></i>
+                  <input id="customCode" name="customCode" type="text" placeholder="launch-2026" maxlength="48" pattern="[A-Za-z0-9_-]{3,48}">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="title">Title</label>
+                <div class="input-shell">
+                  <i data-lucide="tag"></i>
+                  <input id="title" name="title" type="text" placeholder="Campaign landing page" maxlength="120">
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary submit-btn" id="submitBtn" type="submit">
+              <span class="btn-content"><i data-lucide="wand-sparkles"></i> Shorten link</span>
+              <span class="btn-loader" aria-hidden="true"></span>
+            </button>
+            <p class="form-message" id="formMessage" role="status"></p>
+          </form>
+        </section>
+
+        <section class="panel insight-panel">
+          <div class="panel-header compact">
+            <div>
+              <p class="eyebrow">Overview</p>
+              <h2>Link health</h2>
+            </div>
+          </div>
+          <div class="health-card">
+            <div class="health-ring" id="healthRing" style="--score: 0%">
+              <span id="healthScore">0%</span>
+            </div>
+            <div>
+              <strong>Active link ratio</strong>
+              <p id="healthCopy">Create your first short link to start tracking performance.</p>
+            </div>
+          </div>
+          <div class="mini-list" id="miniList">
+            <div class="mini-empty">Recent links will appear here.</div>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel links-panel" id="links" aria-labelledby="linksTitle">
+        <div class="panel-header links-toolbar-header">
+          <div>
+            <p class="eyebrow">Directory</p>
+            <h2 id="linksTitle">Recent Links</h2>
+          </div>
+          <button class="btn btn-secondary" id="refreshBtn" type="button"><i data-lucide="refresh-cw"></i> Refresh</button>
+        </div>
+
+        <div class="controls-bar">
+          <label class="search-shell" for="searchLinks">
+            <i data-lucide="search"></i>
+            <input id="searchLinks" type="search" placeholder="Search by original URL, title, or short code">
+          </label>
+
+          <div class="control-group">
+            <label for="sortLinks">Sort</label>
+            <select id="sortLinks">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="clicks">Most clicks</option>
+              <option value="alphabetical">Alphabetical</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="filterLinks">Filter</label>
+            <select id="filterLinks">
+              <option value="all">All links</option>
+              <option value="active">Active</option>
+              <option value="expired">Expired</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="links-list" id="linksList" aria-live="polite"></div>
+      </section>
+
+      <footer class="footer">
+        <span>AeroLink URL Shortener</span>
+        <span>Built for clean link operations, analytics, and responsive workflows.</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteTitle" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <div class="modal-icon danger"><i data-lucide="trash-2"></i></div>
+      <h2 id="deleteTitle">Delete short link?</h2>
+      <p id="deleteCopy">This removes the URL and its click history from the database. This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelDeleteBtn" type="button">Cancel</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn" type="button"><i data-lucide="trash-2"></i> Delete link</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" aria-hidden="true">
+    <div class="modal-card qr-card" role="document">
+      <button class="modal-close" id="closeQrBtn" type="button" aria-label="Close QR code"><i data-lucide="x"></i></button>
+      <div class="modal-icon"><i data-lucide="qr-code"></i></div>
+      <h2 id="qrTitle">QR Code</h2>
+      <p id="qrCopy">Scan to open this short link.</p>
+      <div class="qr-frame"><img id="qrImage" alt="QR code for short URL"></div>
+      <button class="btn btn-secondary" id="copyQrLinkBtn" type="button"><i data-lucide="copy"></i> Copy link</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
